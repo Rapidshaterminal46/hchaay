@@ -1,0 +1,46 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "crypto-hud"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Slint native desktop widget shell for Crypto HUD"
+
+[dependencies]
+anyhow = "1.0"
+auto-launch = "0.6"
+crypto-hud-core = { path = "../crypto-hud-core" }
+crypto-hud-market = { path = "../crypto-hud-market" }
+crypto-hud-runtime = { path = "../crypto-hud-runtime" }
+crypto-hud-shell-state = { path = "../crypto-hud-shell-state" }
+global-hotkey = "0.8"
+i-slint-compiler = { version = "1.17.1", default-features = false }
+i-slint-core = { version = "1.17.1", default-features = false }
+roxmltree = "0.21.1"
+rustls.workspace = true
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+semver = "1.0"
+single-instance = "0.3.3"
+slint = { version = "1.17.1", default-features = false, features = ["std", "backend-winit", "renderer-software", "accessibility", "compat-1-2", "system-tray"] }
+slint-interpreter = { version = "1.17.1", default-features = false, features = ["std", "backend-winit", "renderer-software", "accessibility", "compat-1-2", "system-tray", "internal"] }
+spin_on = "0.1"
+sys-locale = "0.3"
+ureq = { version = "3.3.0", features = ["socks-proxy"] }
+windows-sys = { version = "0.61", features = ["Wdk_System_SystemServices", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(unix)'.dependencies]
+# Bound existing Slint dependencies to fixes for RUSTSEC-2026-0257 and
+# RUSTSEC-2026-0221; these constraints do not add a Windows runtime dependency.
+webbrowser = { version = "1.2.2", default-features = false }
+event-listener = { version = "5.4.2", default-features = false }
+
+[build-dependencies]
+slint-build = "1.17.1"
+winresource = "0.1.31"

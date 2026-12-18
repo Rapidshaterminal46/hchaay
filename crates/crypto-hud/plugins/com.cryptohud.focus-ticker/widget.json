@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 3,
+  "id": "com.cryptohud.focus-ticker",
+  "name": "Focus Ticker",
+  "version": "1.0.0",
+  "hostApiVersion": ">=0.1.0, <1.0.0",
+  "renderer": {
+    "kind": "slint",
+    "entry": "ui/main.slint",
+    "component": "FocusTicker"
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": false
+  },
+  "defaultSize": {
+    "width": 490,
+    "height": 100
+  },
+  "minSymbolLimit": 1,
+  "symbolLimit": 1,
+  "defaultSymbols": [
+    "binance:spot:BTC/USDT"
+  ],
+  "previewImages": [
+    "ui/preview-light.png",
+    "ui/preview-dark.png"
+  ],
+  "themes": [
+    {
+      "id": "light",
+      "name": "Light",
+      "role": "light"
+    },
+    {
+      "id": "dark",
+      "name": "Dark",
+      "role": "dark",
+      "default": true
+    }
+  ],
+  "dataRequirements": [
+    {
+      "capability": "market.price"
+    },
+    {
+      "capability": "market.candles"
+    }
+  ]
+}

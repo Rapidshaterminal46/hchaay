@@ -1,0 +1,35 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[tools]
+rust = "1.96.0"
+
+[tasks.check]
+description = "Check the Slint native widget app"
+run = "cargo check --locked --workspace --all-targets --all-features"
+
+[tasks.clippy]
+description = "Run strict Clippy checks used by CI"
+run = "cargo clippy --locked --workspace --all-targets --all-features -- -D warnings"
+
+[tasks.run-app]
+description = "Run the Slint native app with one instance of each widget"
+run = "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\run-app.ps1"
+
+[tasks.format]
+description = "Format Rust sources"
+run = "cargo fmt --all"
+
+[tasks.format-check]
+description = "Check Rust formatting"
+run = "cargo fmt --all --check"
+
+[tasks.test]
+description = "Run the workspace test suite"
+run = "cargo test --locked --workspace --all-targets --no-fail-fast"
+
+[tasks.ci]
+description = "Run the complete local CI-equivalent Rust validation"
+run = '''
+cargo fmt --all -- --check
+cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+cargo test --locked --workspace --all-targets --no-fail-fast
+'''
